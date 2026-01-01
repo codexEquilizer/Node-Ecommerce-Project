@@ -11,7 +11,18 @@ exports.getAddProduct = (req, res, next) => {
 };
 
 exports.postAddProduct = (req, res, next) => {
-  const product = new Product(req.body.title);
+  const productData = {
+    title: req.body.title,
+    imageUrl: req.body.imageUrl,
+    description: req.body.description,
+    price: req.body.price,
+  };
+  const product = new Product(
+    productData.title,
+    productData.imageUrl,
+    productData.description,
+    productData.price
+  );
   product.save();
   res.redirect("/");
 };
